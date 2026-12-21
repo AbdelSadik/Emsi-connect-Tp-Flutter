@@ -1,0 +1,35 @@
+class Message {
+  final String id;
+  final String conversationId;
+  final String role;
+  final String content;
+  final DateTime createdAt;
+
+  const Message({
+    required this.id,
+    required this.conversationId,
+    required this.role,
+    required this.content,
+    required this.createdAt,
+  });
+
+  factory Message.fromJson(Map<String, dynamic> json) {
+    return Message(
+      id: json['id'] as String,
+      conversationId: json['conversation_id'] as String,
+      role: json['role'] as String,
+      content: json['content'] as String,
+      createdAt: DateTime.parse(json['created_at'] as String),
+    );
+  }
+
+  bool get isUser => role == 'user';
+
+  /// Format attendu par l'API FastAPI.
+  Map<String, String> toChatJson() {
+    return {
+      'role': role,
+      'content': content,
+    };
+  }
+}
