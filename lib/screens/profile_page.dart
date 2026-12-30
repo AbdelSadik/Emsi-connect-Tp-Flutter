@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/effects.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'student_details_page.dart';
@@ -21,7 +22,6 @@ class ProfilePage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Mon profil'),
         centerTitle: true,
-        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
@@ -30,29 +30,8 @@ class ProfilePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Bandeau : Stack dans un SizedBox de hauteur définie
-              SizedBox(
-                height: 150,
-                child: Stack(
-                  children: [
-                    Container(
-                      height: 110,
-                      decoration: BoxDecoration(
-                        color: Colors.blue.shade100,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
-                    const Align(
-                      alignment: Alignment.bottomCenter,
-                      child: CircleAvatar(
-                        radius: 45,
-                        child: Icon(Icons.person, size: 48),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
+              HeroPanel(icon: Icons.person, title: displayName, subtitle: 'Informatique, S5'),
+              const SizedBox(height: 8),
 
               // Nom, Email et ID viennent de Supabase Auth
               _InfoTile(label: 'Nom', value: displayName),
@@ -96,14 +75,12 @@ class _InfoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.blue.shade50,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.blue.shade100),
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ListTile(
+        title: Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+        subtitle: Text(label),
       ),
-      child: Text('$label : $value', style: const TextStyle(fontSize: 16)),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/effects.dart';
 
 class CoursesPage extends StatelessWidget {
   const CoursesPage({super.key});
@@ -62,25 +63,11 @@ class CoursesPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Mes cours'),
         centerTitle: true,
-        backgroundColor: primaryColor,
         foregroundColor: Colors.white,
       ),
       body: Column(
         children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 16, 16, 4),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                'Modules du semestre',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: primaryColor,
-                ),
-              ),
-            ),
-          ),
+          HeroPanel(icon: Icons.school, title: 'Modules du semestre', subtitle: '${modules.length} modules'),
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.all(12),
@@ -92,41 +79,45 @@ class CoursesPage extends StatelessWidget {
                 final int heures = module['heures'] as int;
                 final IconData icone = module['icone'] as IconData;
 
-                return Card(
-                  elevation: 2,
-                  margin: const EdgeInsets.only(bottom: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: ListTile(
-                    leading: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(icone, color: primaryColor),
-                        const SizedBox(width: 8),
-                        CircleAvatar(
-                          radius: 14,
-                          backgroundColor: primaryColor,
-                          foregroundColor: Colors.white,
-                          child: Text('${index + 1}'),
+                const palette = [Color(0xFF1B8A3C), Color(0xFF2563C9), Color(0xFF7B45C4), Color(0xFFD9641E)];
+                final color = palette[index % palette.length];
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: Entrance(
+                    order: index < 5 ? index : 0,
+                    child: Tilt3D(
+                      onTap: () => ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(SnackBar(content: Text('Module sélectionné : $nom'))),
+                      child: Card(
+                        margin: EdgeInsets.zero,
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 56,
+                                height: 56,
+                                decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(18)),
+                                child: Icon(icone, color: Colors.white),
+                              ),
+                              const SizedBox(width: 14),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(nom, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                                    const SizedBox(height: 4),
+                                    Text('$enseignant, $heures heures'),
+                                  ],
+                                ),
+                              ),
+                              Icon(Icons.chevron_right, color: color),
+                            ],
+                          ),
                         ),
-                      ],
+                      ),
                     ),
-                    title: Text(
-                      nom,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                    subtitle: Text('Enseignant : $enseignant\n$heures heures'),
-                    isThreeLine: true,
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () {
-                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Module sélectionné : $nom')),
-                      );
-                    },
                   ),
                 );
               },

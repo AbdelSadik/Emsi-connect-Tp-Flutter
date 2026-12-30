@@ -4,6 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../utils/validators.dart';
 import '../widgets/theme_toggle_button.dart';
 import 'register_page.dart';
+import '../theme/app_theme.dart';
+import '../widgets/effects.dart';
 
 /// Écran de connexion : authentification réelle via Supabase Auth
 /// (email / mot de passe).
@@ -114,46 +116,53 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final top = MediaQuery.paddingOf(context).top;
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Connexion'),
-        actions: const [ThemeToggleButton()],
-      ),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Form(
-                key: _formKey,
-                autovalidateMode: _autoMode,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const SizedBox(height: 16),
-                    Icon(Icons.school, size: 64, color: colors.primary),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Bienvenue sur EMSI Connect',
-                      textAlign: TextAlign.center,
-                      style: textTheme.headlineSmall?.copyWith(
-                        color: colors.primary,
-                        fontWeight: FontWeight.bold,
-                      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              padding: EdgeInsets.fromLTRB(28, top + 12, 16, 70),
+              decoration: const BoxDecoration(gradient: AppTheme.gradient),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: IconTheme(
+                      data: IconThemeData(color: Colors.white),
+                      child: ThemeToggleButton(),
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Connectez-vous pour accéder à votre espace',
-                      textAlign: TextAlign.center,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-
+                  ),
+                  Entrance(child: Icon(Icons.school, size: 54, color: Colors.white)),
+                  SizedBox(height: 16),
+                  Text('Ravi de vous revoir',
+                      style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800)),
+                  Text('Connectez-vous à EMSI Connect',
+                      style: TextStyle(color: Colors.white70, fontSize: 15)),
+                ],
+              ),
+            ),
+            Transform.translate(
+              offset: const Offset(0, -36),
+              child: Container(
+                constraints: const BoxConstraints(maxWidth: 460),
+                padding: const EdgeInsets.fromLTRB(22, 30, 22, 16),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(36),
+                  boxShadow: const [BoxShadow(color: Color(0x3307402A), blurRadius: 30)],
+                ),
+                child: Entrance(
+                  order: 2,
+                  child: Form(
+                    key: _formKey,
+                    autovalidateMode: _autoMode,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
                     // ---- Email
                     TextFormField(
                       controller: _emailController,
@@ -228,11 +237,13 @@ class _LoginPageState extends State<LoginPage> {
                         'Pas encore de compte ? Créer un compte',
                       ),
                     ),
-                  ],
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

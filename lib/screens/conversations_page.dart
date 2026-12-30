@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../widgets/effects.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/chat_providers.dart';
@@ -106,11 +108,12 @@ class ConversationsPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Mes conversations'),
+        title: const Text('Assistant IA'),
       ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () => createConversation(context, ref),
-        child: const Icon(Icons.add),
+        icon: const Icon(Icons.add),
+        label: const Text('Nouvelle discussion'),
       ),
       body: conversations.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -136,17 +139,26 @@ class ConversationsPage extends ConsumerWidget {
         ),
         data: (items) {
           if (items.isEmpty) {
-            return const Center(child: Text('Aucune conversation'));
+            return const Align(
+              alignment: Alignment.topCenter,
+              child: HeroPanel(icon: Icons.auto_awesome, title: 'Aucune conversation', subtitle: 'Lancez votre première discussion'),
+            );
           }
 
           return ListView.builder(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
             itemCount: items.length,
             itemBuilder: (context, index) {
               final conversation = items[index];
 
               return Card(
                 child: ListTile(
-                  leading: const Icon(Icons.chat_bubble_outline),
+                  contentPadding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+                  leading: Container(
+                    padding: const EdgeInsets.all(12),
+                    decoration: const BoxDecoration(gradient: AppTheme.gradient, shape: BoxShape.circle),
+                    child: const Icon(Icons.auto_awesome, color: Colors.white),
+                  ),
                   title: Text(conversation.title),
                   onTap: () {
                     Navigator.push(

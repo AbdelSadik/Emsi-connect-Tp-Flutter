@@ -130,6 +130,21 @@ class ApiService {
     return ChatReply.fromJson(data);
   }
 
+  /// Question unique sans conversation (utilisée par le quiz).
+  Future<String> ask(String prompt) async {
+    final data = await _request(
+      (headers) => http.post(
+        Uri.parse('$baseUrl/chat'),
+        headers: headers,
+        body: jsonEncode({
+          'messages': [{'role': 'user', 'content': prompt}],
+          'mode': 'general',
+        }),
+      ),
+    );
+    return data['answer'] as String;
+  }
+
   /// Boutons « Confirmer » / « Annuler » d'une action proposée.
   Future<String> resolvePending(
     String actionId, {

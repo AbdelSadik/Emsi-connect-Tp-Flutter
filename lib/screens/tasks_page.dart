@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/effects.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Page « Mes tâches » : CRUD complet sur la table PostgreSQL `tasks`
@@ -162,7 +163,6 @@ class _TasksPageState extends State<TasksPage> {
       appBar: AppBar(
         title: const Text('Mes tâches'),
         centerTitle: true,
-        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
       ),
 
@@ -194,16 +194,26 @@ class _TasksPageState extends State<TasksPage> {
             );
           }
 
+          final done = tasks.where((t) => t['completed'] == true).length;
+
           return ListView.builder(
-            padding: const EdgeInsets.all(12),
-            itemCount: tasks.length,
+            padding: const EdgeInsets.fromLTRB(0, 0, 0, 90),
+            itemCount: tasks.length + 1,
             itemBuilder: (context, index) {
-              final task = tasks[index];
+              if (index == 0) {
+                return HeroPanel(
+                  icon: Icons.task_alt,
+                  title: '$done sur ${tasks.length} terminées',
+                  subtitle: 'Votre progression',
+                );
+              }
+              final task = tasks[index - 1];
               final title = (task['title'] as String?) ?? 'Sans titre';
               final description = (task['description'] as String?) ?? '';
               final completed = (task['completed'] as bool?) ?? false;
 
               return Card(
+                margin: const EdgeInsets.fromLTRB(16, 6, 16, 6),
                 child: ListTile(
                   leading: Checkbox(
                     value: completed,
@@ -242,7 +252,6 @@ class _TasksPageState extends State<TasksPage> {
       ),
 
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.green,
         foregroundColor: Colors.white,
         tooltip: 'Ajouter une tâche',
         onPressed: _addTask,

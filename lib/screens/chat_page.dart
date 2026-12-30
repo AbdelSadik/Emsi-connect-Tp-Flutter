@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/chat_mode.dart';
@@ -88,8 +89,8 @@ class _ChatPageState extends ConsumerState<ChatPage> {
         child: Column(
           children: [
             if (chat.isLoading) const LinearProgressIndicator(),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
+            Card(
+              margin: const EdgeInsets.fromLTRB(12, 12, 12, 0),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -154,7 +155,15 @@ class _ChatPageState extends ConsumerState<ChatPage> {
 
             Expanded(
               child: chat.messages.isEmpty
-                  ? const Center(child: Text('Posez votre première question'))
+                  ? const Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.auto_awesome, size: 40, color: AppTheme.seedColor),
+                          Text('Posez votre première question'),
+                        ],
+                      ),
+                    )
                   : ListView.builder(
                       controller: _scrollController,
                       padding: const EdgeInsets.all(12),
@@ -171,12 +180,19 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                             margin: const EdgeInsets.only(bottom: 10),
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
-                              color: message.isUser
-                                  ? colors.primaryContainer
-                                  : colors.surfaceContainerHighest,
-                              borderRadius: BorderRadius.circular(16),
+                              gradient: message.isUser ? AppTheme.gradient : null,
+                              color: message.isUser ? null : colors.surfaceContainerHighest,
+                              borderRadius: BorderRadius.only(
+                                topLeft: const Radius.circular(22),
+                                topRight: const Radius.circular(22),
+                                bottomLeft: Radius.circular(message.isUser ? 22 : 4),
+                                bottomRight: Radius.circular(message.isUser ? 4 : 22),
+                              ),
                             ),
-                            child: SelectableText(message.content),
+                            child: SelectableText(
+                              message.content,
+                              style: TextStyle(color: message.isUser ? Colors.white : colors.onSurface),
+                            ),
                           ),
                         );
                       },
