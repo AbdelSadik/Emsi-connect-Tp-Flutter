@@ -8,6 +8,8 @@
 	<string>EMSI Connect permet de sélectionner une image.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>EMSI Connect utilise le microphone pour enregistrer une question.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>EMSI Connect utilise votre position uniquement pour calculer les distances vers les campus et afficher votre position sur la carte.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

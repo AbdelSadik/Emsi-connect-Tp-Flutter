@@ -4,9 +4,11 @@ import 'conversations_page.dart';
 import 'about_page.dart';
 import 'courses_page.dart';
 import 'multimedia_page.dart';
+import 'planning_page.dart';
 import 'profile_page.dart';
 import 'settings_page.dart';
 import 'tasks_page.dart';
+import 'location_page.dart';
 
 /// Page d'accueil de l'application EMSI Connect (TP1).
 class HomePage extends StatelessWidget {
@@ -106,6 +108,17 @@ class HomePage extends StatelessWidget {
               },
             ),
             ListTile(
+              leading: const Icon(Icons.location_on_outlined),
+              title: const Text('Localisation et campus'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LocationPage()),
+                );
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.info_outline),
               title: const Text('À propos'),
               onTap: () {
@@ -156,10 +169,12 @@ class HomePage extends StatelessWidget {
       ),
 
       // ----------------------------- Partie 4 : contenu principal
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               ClipRRect(
@@ -228,9 +243,17 @@ class HomePage extends StatelessWidget {
                             );
                           },
                         ),
-                        const _RubriqueCard(
+                        _RubriqueCard(
                           icon: Icons.calendar_month,
                           label: 'Planning',
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const PlanningPage(),
+                              ),
+                            );
+                          },
                         ),
                         _RubriqueCard(
                           icon: Icons.person,
@@ -256,12 +279,25 @@ class HomePage extends StatelessWidget {
                             );
                           },
                         ),
+                        _RubriqueCard(
+                          icon: Icons.location_on,
+                          label: 'Campus',
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const LocationPage(),
+                              ),
+                            );
+                          },
+                        ),
                       ],
                     );
                   },
                 ),
               ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -294,7 +330,7 @@ class _RubriqueCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(16), // ≥ 12 px autour du contenu
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           color: Colors.blue.shade50,
           borderRadius: BorderRadius.circular(12),
@@ -303,12 +339,12 @@ class _RubriqueCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 40, color: Colors.blue),
-            const SizedBox(height: 8),
+            Icon(icon, size: 32, color: Colors.blue),
+            const SizedBox(height: 6),
             Text(
               label,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
           ],
         ),

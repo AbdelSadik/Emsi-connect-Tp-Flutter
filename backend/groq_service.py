@@ -42,7 +42,7 @@ REWRITE_PROMPT = (
 )
 
 
-async def _call_groq(messages, temperature, max_tokens, top_p=1.0):
+async def _call_groq(messages, temperature, max_tokens, top_p=1.0, json_mode=False):
     api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
         raise RuntimeError("GROQ_API_KEY manquante dans backend/.env")
@@ -55,6 +55,9 @@ async def _call_groq(messages, temperature, max_tokens, top_p=1.0):
         "top_p": top_p,
         "max_tokens": max_tokens,
     }
+    if json_mode:
+        # TP9 : force une sortie JSON valide (le mot « JSON » doit figurer dans le prompt)
+        payload["response_format"] = {"type": "json_object"}
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -104,3 +107,10 @@ async def rewrite_question(history, question):
         return result.strip().strip('"«» ') or question
     except Exception:
         return question
+
+
+async def generate_json(messages, max_tokens=700):
+    """TP9 : appel déterministe (température 0) qui renvoie du texte JSON."""
+    return await _call_groq(
+        messages, temperature=0.0, max_tokens=max_tokens, json_mode=True
+    )
